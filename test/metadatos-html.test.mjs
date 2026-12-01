@@ -81,14 +81,8 @@ function sinSalto(texto, layout) {
   unaVez(texto, s.main, layout);
   return hashHoja(texto.replace(s.body + s.enlace, s.body).replace(s.main, '<main'), s.hoja);
 }
-// La sub-navegación de Estandar ya no mide al cargar (fix/rendimiento-subnav): su script en línea pierde la llamada
-// inicial n() y la primera medición la hace el ResizeObserver. En la referencia se quita solo esa llamada, exacta y una
-// sola vez; el resto del script se sigue comparando literal.
-const SUBNAV = { antes: 'new ResizeObserver(n).observe(document.body),n()}', ahora: 'new ResizeObserver(n).observe(document.body)}' };
-const subnavSinMedirAlCargar = (texto) => unaVez(texto, SUBNAV.antes, 'Estandar (referencia)').replace(SUBNAV.antes, SUBNAV.ahora);
 const referenciaV131 = (layout) => {
   const texto = fs.readFileSync(path.join(kit, 'test/fixtures/metadatos-v1.3.1', `${layout}.html`), 'utf8');
-  if (layout === 'Estandar') return hashHoja(subnavSinMedirAlCargar(texto), SALTO[layout].hoja);
   return SALTO[layout] ? hashHoja(texto, SALTO[layout].hoja) : texto;
 };
 

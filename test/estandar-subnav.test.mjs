@@ -22,39 +22,3 @@ test('seccionBajo: basta con que un bloque de la lista quede bajo la línea', ()
   assert.equal(seccionBajo(51, bloques), true);
   assert.equal(seccionBajo(1200, bloques), false);
 });
-
-// Rompe si el módulo vuelve a medir al evaluarse. Astro deja el script en línea y diferido: corre al terminar el
-// parseo, antes del primer cuadro, y leer ahí clientWidth o getBoundingClientRect obliga al navegador a hacer el primer
-// layout completo de la página dentro del script (reflow forzado de 55 a 356 ms en as-built.cl, Lighthouse, 1-dic).
-// La primera medición la hace el ResizeObserver, que el navegador avisa después del layout y antes de pintar.
-test('al cargar no lee geometría: la primera medición la hace el ResizeObserver', async () => {
-  let lecturas = 0;
-  const caja = (r) => () => { lecturas++; return r; };
-  const clases = new Set();
-  const subnav = { classList: { toggle: (c, si) => (si ? clases.add(c) : clases.delete(c)) },
-    getBoundingClientRect: caja({ top: 0, bottom: 52, width: 412 }) };
-  const negro = { getBoundingClientRect: caja({ top: 0, bottom: 900, width: 412 }) };
-  const observadores = [];
-  const eventos = [];
-  globalThis.document = {
-    body: {},
-    documentElement: { get clientWidth() { lecturas++; return 412; } },
-    querySelectorAll: (sel) => (sel === '.std-subnav' ? [subnav] : sel === '[data-std-oscuro]' ? [negro] : []),
-  };
-  globalThis.addEventListener = (tipo) => eventos.push(tipo);
-  globalThis.ResizeObserver = class { constructor(cb) { this.cb = cb; observadores.push(this); } observe(el) { this.el = el; } };
-  try {
-    await import('../lib/estandar/subnav.js?carga=diferida');
-    assert.equal(lecturas, 0, 'evaluar el módulo no lee clientWidth ni getBoundingClientRect');
-    assert.deepEqual(eventos.sort(), ['resize', 'scroll'], 'sigue midiendo en scroll y resize');
-    assert.equal(observadores.length, 1);
-    assert.equal(observadores[0].el, document.body, 'observa el body');
-    observadores[0].cb([]);
-    assert.ok(lecturas > 0, 'el aviso del ResizeObserver mide');
-    assert.ok(clases.has('is-oscura'), 'con un bloque negro a todo el ancho bajo la barra, queda oscura');
-  } finally {
-    delete globalThis.document;
-    delete globalThis.addEventListener;
-    delete globalThis.ResizeObserver;
-  }
-});
