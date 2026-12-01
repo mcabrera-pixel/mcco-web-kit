@@ -3,6 +3,9 @@
 Cada versión se fija por tag (`github:mcabrera-pixel/mcco-web-kit#vX.Y.Z`). Los sitios la adoptan con
 `node bin/webs.mjs subir-kit vX.Y.Z` desde `Paginas WEB MCCO`.
 
+## Sin publicar
+- `data/sites.json`: MonitorIA pasa a `https://monitor-ia.cl`, el dominio que Mario eligió el 30-nov-2026 (`monitorai.cl` no se usa). La marca sigue `pendiente`: ningún sitio la enlaza hasta que el dominio exista.
+
 ## v1.5.5 · 2026-12-01
 - `mcco-headers` deja un solo `Cache-Control` en los archivos con hash de Astro (`/_astro/*`). Los `.css` y `.js` de esa carpeta también calzaban con `/*.css` y `/*.js`, y Cloudflare Pages junta con coma un encabezado repetido: el 1-dic salían en as-built.cl con «public, max-age=31536000, immutable, public, max-age=3600, must-revalidate». Ahora la regla `/_astro/*` va después de esas dos y suelta el encabezado anterior con `! Cache-Control`. Comprobado con curl en una vista previa real de Cloudflare.
 - Pruebas en `test/headers.test.mjs`, que aplican las reglas del `_headers` generado en el mismo orden que Pages.
