@@ -3,6 +3,12 @@
 Cada versión se fija por tag (`github:mcabrera-pixel/mcco-web-kit#vX.Y.Z`). Los sitios la adoptan con
 `node bin/webs.mjs subir-kit vX.Y.Z` desde `Paginas WEB MCCO`.
 
+## v1.5.5 · 2026-12-01
+- `mcco-headers` deja un solo `Cache-Control` en los archivos con hash de Astro (`/_astro/*`). Los `.css` y `.js` de esa carpeta también calzaban con `/*.css` y `/*.js`, y Cloudflare Pages junta con coma un encabezado repetido: el 1-dic salían en as-built.cl con «public, max-age=31536000, immutable, public, max-age=3600, must-revalidate». Ahora la regla `/_astro/*` va después de esas dos y suelta el encabezado anterior con `! Cache-Control`. Comprobado con curl en una vista previa real de Cloudflare.
+- Pruebas en `test/headers.test.mjs`, que aplican las reglas del `_headers` generado en el mismo orden que Pages.
+- Se probó también quitar la medición inicial de `subnav.js` para bajar el TBT y no ayudó: el primer layout de la página lo hace Chrome igual. Medido en un i9, as-built.cl saca 100 en la portada, `/cotizar/` y una landing. Ese cambio no entra.
+- Para subir, ninguna web cambia su código. El `_headers` se regenera en el build.
+
 ## v1.5.4 · 2026-11-22
 - `Analytics` carga `gtag.js` en diferido: con la primera interacción (puntero, teclado, toque o desplazamiento) o a los 4 s, lo que ocurra primero y una sola vez. Antes la etiqueta iba en el `<head>` de cada página. Mientras se espera, la configuración y los eventos quedan en `dataLayer` y `gtag.js` los envía al cargar. Es el patrón que as-built.cl usa desde octubre.
 - Motivo, medido el 22-nov en la portada de condron.cl con Lighthouse móvil (mediana de 3 corridas, mismas condiciones en pages.dev): sin GA4, LCP 1,39 s y TBT 231 ms; con GA4 en el `<head>` (activado el 17-nov), LCP 4,35 s y TBT 638 ms. El rendimiento bajó de cerca de 93 a cerca de 66. Lo mismo en mcco.cl, 3d-ultra.cl y mariocabrera.cl, que activaron GA4 ese día.
