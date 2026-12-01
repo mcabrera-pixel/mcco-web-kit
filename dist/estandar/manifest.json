@@ -56,9 +56,9 @@
       ]
     },
     "lib/estandar/subnav.js": {
-      "bytes": 540,
-      "gzip": 341,
-      "sha256": "8b6ed5abe1eba99bd2cbd30866e465dbd533e1008c3e0dd0c0668b725f259241",
+      "bytes": 536,
+      "gzip": 339,
+      "sha256": "1b25f79958165c65d52cdf782b735956f39585bb7de57e8612e69148521082a0",
       "dependencias": []
     },
     "lib/visual/video.js": {
