@@ -62,10 +62,6 @@ const headers = `# Generado por mcco-headers desde site.yaml (Estándar Web MCCO
 /*.html
   Cache-Control: no-cache, must-revalidate
 
-# Assets con hash de Astro: inmutables
-/_astro/*
-  Cache-Control: public, max-age=31536000, immutable
-
 # Imágenes y videos propios: 1 día
 /assets/*
   Cache-Control: public, max-age=86400, must-revalidate
@@ -75,6 +71,12 @@ const headers = `# Generado por mcco-headers desde site.yaml (Estándar Web MCCO
   Cache-Control: public, max-age=3600, must-revalidate
 /*.js
   Cache-Control: public, max-age=3600, must-revalidate
+
+# Assets con hash de Astro: inmutables. Va después de /*.css y /*.js, que también calzan: Pages aplica las reglas en
+# orden y junta con coma un encabezado repetido; «!» suelta el de la regla anterior.
+/_astro/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
 
 # SEO/GEO: 1 día
 /robots.txt
