@@ -4,6 +4,7 @@ Cada versión se fija por tag (`github:mcabrera-pixel/mcco-web-kit#vX.Y.Z`). Los
 `node bin/webs.mjs subir-kit vX.Y.Z` desde `Paginas WEB MCCO`.
 
 ## Sin publicar
+- `data/sites.json`: Mario Cabrera AI pasa a `activa`. El sitio está en producción en `mariocabrera.cl` desde octubre de 2026 y seguía `pendiente`, por eso ninguna web del grupo lo enlazaba. Con esto entra al pie del grupo, a `llms.txt` y a los datos estructurados de las demás. La bajada y los productos parten por la consultoría de IA, que es lo que el sitio vende.
 - `data/sites.json`: MonitorIA pasa a `https://monitor-ia.cl`, el dominio que Mario eligió el 30-nov-2026 (`monitorai.cl` no se usa). La marca sigue `pendiente`: ningún sitio la enlaza hasta que el dominio exista.
 
 ## v1.5.5 · 2026-12-01
