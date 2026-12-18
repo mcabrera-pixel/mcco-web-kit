@@ -14,3 +14,18 @@ Post.html: dist/post-default/index.html
 La captura independiente y su log se conservan en el encargo K-140:
 ref-v1.3.1/test/capturar-metadatos.test.mjs y logs/captura-v1.3.1.log.
 No actualizar estas referencias con la implementación nueva para hacer pasar pruebas.
+
+Regeneración del 18-dic-2026, para v1.5.6
+Motivo: Mario Cabrera AI pasó a «activa» en data/sites.json y el bloque Grupo lista una
+marca más. Las pruebas copian el data/ vigente del kit, así que la referencia tiene que
+traer las mismas marcas activas. Mario aprobó regenerarla ese día.
+Qué cambió: los tres archivos ganan un solo <li>, el de Mario Cabrera AI, después del de
+UltraPAES en la lista del bloque Grupo (232 caracteres). El resto quedó byte por byte igual.
+Cómo: el procedimiento de arriba, con components, layouts, lib y styles de cfaf658 y el
+data/ de la rama de v1.5.6, que difiere del de cfaf658 solo en sites.json. Se construyen
+todas las variantes de before() de test/metadatos-html.test.mjs y se guarda «default»:
+con una sola página por layout la hoja no sale como /_astro/Estandar.HASH.css.
+Astro 7.4.1, vite 8.4.4, rolldown 1.5.0, Node 24.12.0, TZ=UTC.
+Control: con el data/ de cfaf658 y con el de main antes del cambio (d5f0f5d), la misma
+captura reprodujo byte por byte los tres archivos anteriores.
+El script de captura y su log quedaron en el PR 17 de mcco-web-kit.
